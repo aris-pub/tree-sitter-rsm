@@ -1,0 +1,30 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  # publish.yml calls this workflow so that a release runs the same tests.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  corpus:
+    name: Corpus tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        # The tests need only the tree-sitter CLI, not the Node addon.
+        run: npm ci --ignore-scripts
+      - name: Generate the parser
+        run: npx tree-sitter generate
+      - name: Run the corpus tests
+        run: npx tree-sitter test

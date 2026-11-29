@@ -10,7 +10,11 @@ permissions:
   attestations: write
 
 jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
   pypi:
+    needs: test
     uses: tree-sitter/workflows/.github/workflows/package-pypi.yml@main
     secrets:
       PYPI_API_TOKEN: ${{secrets.PYPI_API_TOKEN}}
