@@ -22,8 +22,12 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Install dependencies
-        # The tests need only the tree-sitter CLI, not the Node addon.
-        run: npm ci --ignore-scripts
+        # The tests need only the tree-sitter CLI, not the Node addon. Skipping
+        # the install scripts also skips the one that downloads the CLI
+        # program, so run that one script on its own.
+        run: |
+          npm ci --ignore-scripts
+          npm rebuild tree-sitter-cli
       - name: Generate the parser
         run: npx tree-sitter generate
       - name: Run the corpus tests
