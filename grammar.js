@@ -679,6 +679,7 @@ export default grammar({
       alias(':lang:', $.lang),
       alias(':numbering:', $.numbering),
       alias(':orientation:', $.orientation),
+      alias(':theme:', $.theme),
       alias(':typography:', $.typography),
       alias(':view:', $.view),
     ),

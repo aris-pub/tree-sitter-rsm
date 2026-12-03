@@ -892,6 +892,10 @@
           "named": true
         },
         {
+          "type": "theme",
+          "named": true
+        },
+        {
           "type": "typography",
           "named": true
         },
@@ -2500,6 +2504,10 @@
   },
   {
     "type": "text",
+    "named": true
+  },
+  {
+    "type": "theme",
     "named": true
   },
   {

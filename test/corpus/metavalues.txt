@@ -63,6 +63,7 @@ Number, word and date values in multi-line block meta
   :citation-style: parens-author-year
   :lang: en-US
   :numbering: none
+  :theme: book
   :typography: serif
   :override-date: 2024-01-15
   :no-minimap:
@@ -114,6 +115,10 @@ Number, word and date values in multi-line block meta
       (pair
         (metakey_word
           (numbering))
+        (metaval_word))
+      (pair
+        (metakey_word
+          (theme))
         (metaval_word))
       (pair
         (metakey_word

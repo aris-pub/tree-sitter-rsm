@@ -4388,6 +4388,15 @@
           "type": "ALIAS",
           "content": {
             "type": "STRING",
+            "value": ":theme:"
+          },
+          "named": true,
+          "value": "theme"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
             "value": ":typography:"
           },
           "named": true,
